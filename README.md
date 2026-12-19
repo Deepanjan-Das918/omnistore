@@ -1,16 +1,22 @@
-# React + Vite
+# OmniStore — React Product Grid (Week 1)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive e-commerce product catalogue built with **React** and **Vite** as part of my Frontend Developer Internship at **SkillMe**.
 
-Currently, two official plugins are available:
+## Features
+- **Modular Component Architecture:** Clean, reusable `Header`, `ProductGrid`, `ProductCard`, and `Footer` components with top-down prop flow.
+- **Dynamic List Rendering:** Renders product data from a structured `products.js` file using `.map()` with unique `key` props.
+- **Conditional Rendering & Dynamic Discounts:** Automatically calculates and displays `% OFF` badges alongside strikethrough original prices for discounted items.
+- **Localized Currency Formatting:** Formats prices cleanly in Indian Rupees (`INR`) via `toLocaleString('en-IN')`.
+- **Responsive UI & Polish:** 4-column CSS Grid (`auto-fill` + `minmax`), custom SVG logo, star ratings, hover zoom animations, and `loading="lazy"` for images.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+- React
+- Vite
+- CSS3 (Grid & Flexbox)
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run Locally
+```bash
+git clone [https://github.com/Deepanjan-Das918/omnistore.git](https://github.com/Deepanjan-Das918/omnistore.git)
+cd omnistore
+npm install
+npm run dev
