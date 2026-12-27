@@ -3,5 +3,6 @@ export default function Footer() {
     <footer className="footer">
       <p>© {new Date().getFullYear()} OmniStore. Built with React & Vite.</p>
     </footer>
+    
   );
 }

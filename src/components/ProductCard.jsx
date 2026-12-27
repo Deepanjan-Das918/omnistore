@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 const formatINR = (amount) =>
   amount.toLocaleString('en-IN', {
     style: 'currency',
@@ -5,10 +7,20 @@ const formatINR = (amount) =>
     maximumFractionDigits: 0,
   });
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, qtyInCart, onAddToCart }) {
+  const [justAdded, setJustAdded] = useState(false);
+
   const discount = product.originalPrice
-    ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+    ? Math.round(
+        ((product.originalPrice - product.price) / product.originalPrice) * 100
+      )
     : 0;
+
+  function handleClick() {
+    onAddToCart(product);
+    setJustAdded(true);
+    setTimeout(() => setJustAdded(false), 700);
+  }
 
   return (
     <div className="product-card">
@@ -30,6 +42,18 @@ export default function ProductCard({ product }) {
             <s className="original-price">{formatINR(product.originalPrice)}</s>
           )}
         </div>
+        <button
+          className={`add-btn ${
+            justAdded ? 'added' : qtyInCart > 0 ? 'in-cart' : ''
+          }`}
+          onClick={handleClick}
+        >
+          {justAdded
+            ? 'Added ✓'
+            : qtyInCart > 0
+            ? `In Cart (${qtyInCart}) +`
+            : 'Add to Cart'}
+        </button>
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-export default function Header() {
+export default function Header({ cartCount }) {
   return (
     <header className="header">
       <div className="logo-group">
@@ -18,7 +18,7 @@ export default function Header() {
         <span className="logo">OmniStore</span>
       </div>
       <div className="cart">
-        🛒 <span className="cart-count">0</span>
+        🛒 <span className="cart-count">{cartCount}</span>
       </div>
     </header>
   );
